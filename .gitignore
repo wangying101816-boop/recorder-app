@@ -1,0 +1,11 @@
+# 只把 recorder_app 和 构建配置 推上去，其它忽略
+/cache/
+/pydeps/
+/todo-app/
+/todo-web/
+/whisper.cpp/
+/data/
+/models/
+/output/
+*.html
+.DS_Store
