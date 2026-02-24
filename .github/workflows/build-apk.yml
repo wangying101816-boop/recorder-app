@@ -27,11 +27,17 @@ jobs:
       - name: Install Android SDK
         uses: android-actions/setup-android@v3
 
+      - name: Set ANDROID_HOME from action
+        run: |
+          echo "ANDROID_HOME=${ANDROID_SDK_ROOT:-$HOME/.android/sdk}" >> $GITHUB_ENV
+          echo "ANDROID_HOME=$ANDROID_HOME"
+
       - name: Install Android SDK components
-        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+        run: |
+          yes | sdkmanager --sdk_root="$ANDROID_HOME" "platforms;android-34" "build-tools;34.0.0" || true
 
       - name: Accept Android licenses
-        run: flutter doctor --android-licenses --yes
+        run: yes | flutter doctor --android-licenses 2>/dev/null || true
 
       - name: Get dependencies
         run: flutter pub get
