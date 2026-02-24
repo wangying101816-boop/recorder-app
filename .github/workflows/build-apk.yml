@@ -26,10 +26,15 @@ jobs:
 
       - name: Install Android SDK
         run: |
-          mkdir -p $HOME/Android/Sdk
+          mkdir -p $HOME/Android/Sdk/cmdline-tools/latest
           curl -sL "https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip" -o /tmp/cmdline-tools.zip
           unzip -q /tmp/cmdline-tools.zip -d /tmp
-          mv /tmp/cmdline-tools $HOME/Android/Sdk/cmdline-tools/latest
+          PARENT=$(ls -d /tmp/cmdline-tools* 2>/dev/null | head -1)
+          if [ -n "$PARENT" ]; then
+            mv "$PARENT"/* $HOME/Android/Sdk/cmdline-tools/latest/
+          else
+            mv /tmp/bin /tmp/lib /tmp/NOTICE.txt /tmp/source.properties $HOME/Android/Sdk/cmdline-tools/latest/ 2>/dev/null || true
+          fi
           echo "ANDROID_HOME=$HOME/Android/Sdk" >> $GITHUB_ENV
           echo "PATH=$HOME/Android/Sdk/cmdline-tools/latest/bin:$HOME/Android/Sdk/platform-tools:$PATH" >> $GITHUB_ENV
 
